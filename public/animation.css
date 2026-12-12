@@ -1,0 +1,206 @@
+/* ===== ГЛОБАЛЬНЫЙ АНИМИРОВАННЫЙ ФОН ===== */
+.global-bg {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  overflow: hidden;
+}
+
+.global-bg .bg-gradient {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(135deg, #eaf8ef 0%, #d4efe0 50%, #c8f0d8 100%);
+  background-size: 400% 400%;
+  animation: bgGradientShift 15s ease infinite;
+  opacity: 0.7;
+}
+
+@keyframes bgGradientShift {
+  0%   { background-position: 0% 50%; }
+  50%  { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+
+.global-bg .bg-grid {
+  position: absolute;
+  inset: 0;
+  background-image:
+    linear-gradient(rgba(22, 132, 75, 0.06) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(22, 132, 75, 0.06) 1px, transparent 1px);
+  background-size: 50px 50px;
+  animation: bgGridMove 20s linear infinite;
+}
+
+@keyframes bgGridMove {
+  0%   { transform: translate(0, 0); }
+  100% { transform: translate(50px, 50px); }
+}
+
+.global-bg .bg-particles,
+.global-bg .bg-pulses,
+.global-bg .bg-stars {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+}
+
+.bg-particle {
+  position: absolute;
+  background: rgba(22, 132, 75, 0.18);
+  border-radius: 50%;
+  animation: bgParticleFloat linear infinite;
+}
+
+@keyframes bgParticleFloat {
+  0%   { transform: translateY(100vh) rotate(0deg); opacity: 0; }
+  10%  { opacity: 1; }
+  90%  { opacity: 1; }
+  100% { transform: translateY(-100vh) rotate(720deg); opacity: 0; }
+}
+
+.bg-pulse {
+  position: absolute;
+  border: 2px solid rgba(22, 132, 75, 0.12);
+  border-radius: 50%;
+  animation: bgPulse 10s ease-out infinite;
+}
+
+@keyframes bgPulse {
+  0%   { transform: scale(0); opacity: 0; }
+  50%  { opacity: 1; }
+  100% { transform: scale(3); opacity: 0; }
+}
+
+.bg-star {
+  position: absolute;
+  width: 3px; height: 3px;
+  background: #fff;
+  border-radius: 50%;
+  animation: bgStarTwinkle 3s infinite;
+  box-shadow: 0 0 4px #fff8;
+}
+
+@keyframes bgStarTwinkle {
+  0%, 100% { opacity: 0; transform: scale(0); }
+  50%      { opacity: 1; transform: scale(1); }
+}
+
+/* ===== ШАПКА ===== */
+@keyframes titleShine {
+  to { background-position: 200% center; }
+}
+
+@keyframes logoRock {
+  0%, 100% { transform: rotate(0deg); }
+  25% { transform: rotate(-10deg); }
+  75% { transform: rotate(10deg); }
+}
+
+/* ===== ГЕРОЙ ===== */
+@keyframes heroPulse {
+  0%, 100% { background-position: 0% 50%; }
+  50%       { background-position: 100% 50%; }
+}
+
+@keyframes heroShimmer {
+  from { transform: translate(0, 0) rotate(0deg); }
+  to   { transform: translate(10%, 5%) rotate(5deg); }
+}
+
+@keyframes glowPulse {
+  0%, 100% { text-shadow: 0 0 10px rgba(255,255,255,0.2); }
+  50% { text-shadow: 0 0 25px rgba(255,255,255,0.5); }
+}
+
+@keyframes scalePulse {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.06); }
+}
+
+/* ===== КАРТОЧКИ И ЭЛЕМЕНТЫ ===== */
+@keyframes cardFadeIn {
+  from { opacity: 0; transform: translateY(14px) scale(0.98); }
+  to   { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+@keyframes pillPop {
+  from { transform: scale(0.85); opacity: 0; }
+  to   { transform: scale(1); opacity: 1; }
+}
+
+@keyframes itemSlide {
+  from { opacity: 0; transform: translateX(-10px); }
+  to   { opacity: 1; transform: translateX(0); }
+}
+
+@keyframes rowSlideIn {
+  from { opacity: 0; transform: translateX(20px); }
+  to   { opacity: 1; transform: translateX(0); }
+}
+
+@keyframes emptyPulse {
+  0%, 100% { opacity: 0.7; }
+  50% { opacity: 1; }
+}
+
+@keyframes noticeSlideIn {
+  from { opacity: 0; transform: translateY(-6px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes segmentPop {
+  0% { transform: scale(0.95); }
+  100% { transform: scale(1); }
+}
+
+/* ===== ТОСТ ===== */
+@keyframes toastGlow {
+  0%, 100% { box-shadow: 0 8px 30px #0004, 0 0 0 0 rgba(22,132,75,0.4); }
+  50% { box-shadow: 0 8px 30px #0004, 0 0 0 8px rgba(22,132,75,0); }
+}
+
+/* ===== ПОДВАЛ ===== */
+@keyframes footerGradient {
+  0% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+
+@keyframes waveMove {
+  0% { transform: translateX(0); }
+  100% { transform: translateX(-50%); }
+}
+
+@keyframes particleFloat {
+  0%, 100% {
+    transform: translateY(0) translateX(0) scale(1);
+    opacity: 0.3;
+  }
+  50% {
+    transform: translateY(-30px) translateX(20px) scale(1.2);
+    opacity: 0.6;
+  }
+}
+
+@keyframes logoWobble {
+  0%, 100% { transform: rotate(-8deg) scale(1); }
+  25% { transform: rotate(-5deg) scale(1.02); }
+  75% { transform: rotate(-11deg) scale(0.98); }
+}
+
+@keyframes numberBounce {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-5px); }
+}
+
+@keyframes sparkleRotate {
+  0% { transform: rotate(0deg) scale(1); opacity: 1; }
+  50% { transform: rotate(180deg) scale(1.3); opacity: 0.5; }
+  100% { transform: rotate(360deg) scale(1); opacity: 1; }
+}
+
+@keyframes iconPulse {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.2); }
+}
